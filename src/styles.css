@@ -29,7 +29,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    /* outline: 1px solid red; */
+    outine: 1px solid red;
 }
 
 body {
@@ -90,11 +90,10 @@ body {
     font-size: 15px;
 }
 
-.aside__nav {
+.aside__nav, .project-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    flex: 1;
     overflow-y: auto;
 }
 
@@ -160,17 +159,11 @@ body {
     color: var(--text-muted);
 }
 
-.todo-section {
+.todo-section, .todo-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
     max-width: 800px;
-}
-
-.todo-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
 }
 
 /* --- TODO ITEM --- */
@@ -188,6 +181,11 @@ body {
 
 .todo-item:hover {
     box-shadow: var(--shadow-card);
+}
+
+.main-content-wrapper {
+    display: flex;
+    justify-content: space-between;
 }
 
 .todo-item__main-content {
@@ -397,5 +395,3 @@ body {
     background-color: rgba(255, 255, 255, 0.05);
     color: white;
 }
-
-

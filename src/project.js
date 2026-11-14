@@ -1,4 +1,4 @@
-export class Project {
+class Project {
   #todoList = [];
 
   constructor(title) {

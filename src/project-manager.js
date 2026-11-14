@@ -23,7 +23,7 @@ export class ProjectManager {
     );
     this.#currentProject = "";
   }
-  static getProjectArray() {
+  static getProjects() {
     return [...this.#projectArray];
   }
 

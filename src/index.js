@@ -1,10 +1,14 @@
 import "./styles.css";
 
 import { ProjectManager } from "./project-manager.js";
-import { Project } from "./project.js";
-import { Todo } from "./todo.js";
 import { createProject } from "./project.js";
 import { createTodo } from "./todo.js";
+import { UIManager } from "./ui-manager.js";
+import { loadStarterData } from "./starter-data.js";
+
+// Load default welcome project
+loadStarterData();
+UIManager.renderUI();
 
 // --- DOM ELEMENT REFERENCES ---
 
@@ -45,6 +49,7 @@ document.addEventListener("click", (event) => {
   const projectId = projectItem.id;
 
   ProjectManager.updateCurrentProject(projectId);
+  UIManager.renderUI();
 });
 
 // Project creation flow
@@ -71,7 +76,9 @@ projectForm.addEventListener("submit", (event) => {
 
   projectForm.reset();
   projectFieldWrapper.style.display = "none";
+  UIManager.renderUI();
 });
+// End
 
 // Todo creation flow
 newTodoBtn.addEventListener("click", () => {
@@ -104,4 +111,6 @@ todoForm.addEventListener("submit", (event) => {
 
   todoForm.reset();
   todoFormWrapper.style.display = "none";
+  UIManager.renderUI();
 });
+// End

@@ -2,10 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1024, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List App</title>
-    <!-- <link rel="stylesheet" href="style.css">
-    <script type="module" src="main.js" defer></script> -->
 </head>
 <body>
     <div class="app-container">
@@ -13,35 +11,34 @@
         <aside class="aside">
             <div class="aside__header">
                 <div class="workspace-brand">
-                    <span class="workspace-brand__icon">H</span>
-                    <span class="workspace-brand__name">Hollis Tasks</span>
+                    <span class="workspace-brand__icon">⚔️</span>
+                    <span class="workspace-brand__name">Todo List App</span>
                 </div>
             </div>
 
             <div class="aside__nav">
                 <div class="btn btn--new-project" role="button" tabindex="0">+ New Project</div>
                 
+                <!-- Project creation form wrapper (Hidden by default) -->
+                <div class="project-field-wrapper" style="display: none;">
+                    <form class="project-form">
+                        <label for="project-name-input" class="project-form__label">Project Name</label>
+                        <input type="text" id="project-name-input" name="project-form__title" class="project-form__input" placeholder="e.g. Marketing Q3">
+                        <div class="project-form__actions">
+                            <button type="submit" class="btn btn--sub-np">Add Project</button>
+                            <button type="button" class="btn btn--cancel btn--cancel-project">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
                 <div class="project-list-label">Projects</div>
                 
-                <div class="project-item project-item--active" id="proj-1">
-                    <div class="project-item__title">Project 1</div>
-                </div>
-                <div class="project-item" data-id="proj-2">
-                    <div class="project-item__title">Overview & Roadmap</div>
+                <div class="project-list">
+                    <!-- Dynamically added in JS -->
                 </div>
             </div>
 
-            <!-- Project creation form wrapper (Hidden by default) -->
-            <div class="project-field-wrapper" style="display: none;">
-                <form class="project-form">
-                    <label for="project-name-input" class="project-form__label">Project Name</label>
-                    <input type="text" id="project-name-input" name="project-form__title" class="project-form__input" placeholder="e.g. Marketing Q3">
-                    <div class="project-form__actions">
-                        <button type="submit" class="btn btn--sub-np">Add Project</button>
-                        <button type="button" class="btn btn--cancel btn--cancel-project">Cancel</button>
-                    </div>
-                </form>
-            </div>
+            
         </aside>
 
         <!-- Main Content Area -->
@@ -53,21 +50,11 @@
 
             <section class="todo-section">
                 <div class="todo-list">
-                    <!-- Todo Item Example -->
-                    <div class="todo-item">
-                        <div class="todo-item__main-content">
-                            <div class="todo-item__title">Title</div>
-                            <div class="todo-item__desc">Description</div>
-                        </div>
-                        <div class="todo-item__meta">
-                            <div class="todo-item__due-date">Due Date: Oct 20, 2026</div>
-                            <div class="todo-item__priority todo-item__priority--high">Priority: High</div>
-                        </div>
-                    </div>
-
-                    <!-- Add Todo Button -->
-                    <div class="btn btn--new-todo" role="button" tabindex="0">+ Add Todo</div>
+                    <!-- Dynamically added in JS -->
                 </div>
+                
+                <!-- Add Todo Button -->
+                <div class="btn btn--new-todo" role="button" tabindex="0">+ Add Todo</div>
 
                 <!-- Todo Creation Form Wrapper (Hidden by default) -->
                 <div class="todo-form-wrapper" style="display: none;">
