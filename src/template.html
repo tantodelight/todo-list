@@ -1,9 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body></body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0">
+    <title>Todo List App</title>
+    <!-- <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js" defer></script> -->
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Aside -->
+        <aside class="aside">
+            <div class="aside__header">
+                <div class="workspace-brand">
+                    <span class="workspace-brand__icon">H</span>
+                    <span class="workspace-brand__name">Hollis Tasks</span>
+                </div>
+            </div>
+
+            <div class="aside__nav">
+                <div class="btn btn--new-project" role="button" tabindex="0">+ New Project</div>
+                
+                <div class="project-list-label">Projects</div>
+                
+                <div class="project-item project-item--active" id="proj-1">
+                    <div class="project-item__title">Project 1</div>
+                </div>
+                <div class="project-item" data-id="proj-2">
+                    <div class="project-item__title">Overview & Roadmap</div>
+                </div>
+            </div>
+
+            <!-- Project creation form wrapper (Hidden by default) -->
+            <div class="project-field-wrapper" style="display: none;">
+                <form class="project-form">
+                    <label for="project-name-input" class="project-form__label">Project Name</label>
+                    <input type="text" id="project-name-input" name="project-form__title" class="project-form__input" placeholder="e.g. Marketing Q3">
+                    <div class="project-form__actions">
+                        <button type="submit" class="btn btn--sub-np">Add Project</button>
+                        <button type="button" class="btn btn--cancel btn--cancel-project">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="project-header-bar">
+                <div class="project-header">Project 1</div>
+                <div class="project-meta-info">2 active tasks</div>
+            </header>
+
+            <section class="todo-section">
+                <div class="todo-list">
+                    <!-- Todo Item Example -->
+                    <div class="todo-item">
+                        <div class="todo-item__main-content">
+                            <div class="todo-item__title">Title</div>
+                            <div class="todo-item__desc">Description</div>
+                        </div>
+                        <div class="todo-item__meta">
+                            <div class="todo-item__due-date">Due Date: Oct 20, 2026</div>
+                            <div class="todo-item__priority todo-item__priority--high">Priority: High</div>
+                        </div>
+                    </div>
+
+                    <!-- Add Todo Button -->
+                    <div class="btn btn--new-todo" role="button" tabindex="0">+ Add Todo</div>
+                </div>
+
+                <!-- Todo Creation Form Wrapper (Hidden by default) -->
+                <div class="todo-form-wrapper" style="display: none;">
+                    <form class="todo-form">
+                        <h3 class="todo-form__heading">Create New Todo</h3>
+                        <div class="todo-form__field">
+                            <label for="todo-title-input" class="todo-form__label">Title</label>
+                            <input type="text" id="todo-title-input" name="todo-form__title" class="todo-form__input" required>
+                        </div>
+                        <div class="todo-form__field">
+                            <label for="todo-desc-input" class="todo-form__label">Description</label>
+                            <textarea id="todo-desc-input" name="todo-form__desc" class="todo-form__textarea"></textarea>
+                        </div>
+                        <div class="todo-form__field">
+                            <label for="todo-due-input" class="todo-form__label">Due Date</label>
+                            <input type="date" id="todo-due-input" name="todo-form__due" class="todo-form__input">
+                        </div>
+                        <div class="todo-form__field">
+                            <label for="todo-priority-input" class="todo-form__label">Priority</label>
+                            <select id="todo-priority-input" name="todo-form__priority" class="todo-form__select">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="todo-form__actions">
+                            <button type="submit" class="btn btn--todo-form">Save Todo</button>
+                            <button type="button" class="btn btn--cancel btn--cancel-todo">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
 </html>
