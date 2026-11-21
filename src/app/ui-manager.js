@@ -4,6 +4,9 @@ const projectListDOM = document.querySelector(".project-list");
 const todoListDOM = document.querySelector(".todo-list");
 const projectHeaderDOM = document.querySelector(".project-header");
 const projectMetaInfo = document.querySelector(".project-meta-info");
+const newTodoBtn = document.querySelector(".btn--new-todo");
+const todoFormWrapper = document.querySelector(".todo-form-wrapper");
+const projectFieldWrapper = document.querySelector(".project-field-wrapper");
 
 export class UIManager {
   static renderUI() {
@@ -14,6 +17,16 @@ export class UIManager {
   static renderProjects() {
     const projects = ProjectManager.getProjects();
     const currentProject = ProjectManager.getCurrentProject();
+
+    if (!currentProject) {
+      newTodoBtn.style.display = "none";
+      projectMetaInfo.style.display = "none";
+      todoFormWrapper.style.display = "none";
+      projectFieldWrapper.style.display = "none";
+    } else {
+      newTodoBtn.style.display = "block";
+      projectMetaInfo.style.display = "block";
+    }
 
     projectListDOM.innerHTML = "";
 
@@ -27,13 +40,16 @@ export class UIManager {
         const projectItemComponent = `
                     <div class="project-item ${isActive}" id="${project.id}">
                         <div class="project-item__title">${project.title}</div>
+                        <button class="project-item__btn" data-id="${project.id}">&vellip;</button>
                     </div>
                 `;
 
         projectListDOM.insertAdjacentHTML("beforeend", projectItemComponent);
       });
     }
-    projectHeaderDOM.textContent = currentProject ? currentProject.title : "";
+    projectHeaderDOM.textContent = currentProject
+      ? currentProject.title
+      : "No Currently Opened Project";
   }
 
   static renderTodos() {
@@ -44,6 +60,7 @@ export class UIManager {
     todoListDOM.innerHTML = "";
 
     if (todos.length > 0) {
+      newTodoBtn.style.display = "block";
       todos.forEach((todo) => {
         const todoItemComponent = `
                     <div class="todo-item" id="${todo.id}">

@@ -12,6 +12,7 @@ UIManager.renderUI();
 
 // Navigation & Sidebar
 const newProjectBtn = document.querySelector(".btn--new-project");
+const projDropdown = document.querySelector(".proj-dropdown-menu");
 
 // Project Form Elements
 const projectFieldWrapper = document.querySelector(".project-field-wrapper");
@@ -32,7 +33,11 @@ const cancelTodoBtn = document.querySelector(".btn--cancel-todo");
 
 // Updates current project on UI click
 document.addEventListener("click", (event) => {
+  // prevents DOM from re-rendering on clicking dropdown button
+  if (event.target.matches(".project-item__btn")) return;
+
   const projectItem = event.target.closest(".project-item");
+
   if (!projectItem) return;
 
   const projectId = projectItem.id;
@@ -103,3 +108,37 @@ todoForm.addEventListener("submit", (event) => {
   UIManager.renderUI();
 });
 // End
+
+// Project deletion flow
+document.addEventListener("click", (event) => {
+  let btnId = ""; // to store current project id
+
+  // close dropdown on clicking outside
+  if (
+    !projDropdown.contains(event.target) &&
+    !event.target.matches(".project-item__btn")
+  ) {
+    projDropdown.style.display = "none";
+  }
+
+  // get and update current project id on click
+  if (event.target.matches(".project-item__btn")) {
+    btnId = event.target.dataset.id;
+    ProjectManager.updateCurrentProject(btnId);
+
+    // position dropdown
+    const rect = event.target.getBoundingClientRect();
+    projDropdown.style.top = `${rect.bottom}px`;
+    projDropdown.style.left = `${rect.right - 150}px`;
+
+    projDropdown.style.display =
+      projDropdown.style.display === "block" ? "none" : "block";
+  }
+
+  // delete project on click
+  if (event.target.matches(".proj-del-btn")) {
+    projDropdown.style.display = "none";
+    ProjectManager.deleteProject();
+    UIManager.renderUI();
+  }
+});
