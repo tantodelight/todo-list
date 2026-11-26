@@ -13,6 +13,7 @@ UIManager.renderUI();
 // Navigation & Sidebar
 const newProjectBtn = document.querySelector(".btn--new-project");
 const projDropdown = document.querySelector(".proj-dropdown-menu");
+const todoDropdown = document.querySelector(".todo-dropdown-menu");
 
 // Project Form Elements
 const projectFieldWrapper = document.querySelector(".project-field-wrapper");
@@ -109,19 +110,26 @@ todoForm.addEventListener("submit", (event) => {
 });
 // End
 
-// Project deletion flow
-document.addEventListener("click", (event) => {
-  let btnId = ""; // to store current project id
+let btnId = "no id"; // to store current target item id
 
-  // close dropdown on clicking outside
+// Project and Todo deletion flow
+document.addEventListener("click", (event) => {
+  // close dropdown on clicking outside either dropdowns
   if (
     !projDropdown.contains(event.target) &&
     !event.target.matches(".project-item__btn")
   ) {
     projDropdown.style.display = "none";
   }
+  if (
+    !todoDropdown.contains(event.target) &&
+    !event.target.matches(".todo-dropdown-btn")
+  ) {
+    todoDropdown.style.display = "none";
+  }
 
-  // get and update current project id on click
+  // get and update current project id on click to delete target project
+  // position dropdown
   if (event.target.matches(".project-item__btn")) {
     btnId = event.target.dataset.id;
     ProjectManager.updateCurrentProject(btnId);
@@ -135,10 +143,31 @@ document.addEventListener("click", (event) => {
       projDropdown.style.display === "block" ? "none" : "block";
   }
 
+  // get target todo id and position dropdown
+  if (event.target.matches(".todo-dropdown-btn")) {
+    btnId = event.target.dataset.id;
+
+    // position dropdown
+    const rect = event.target.getBoundingClientRect();
+    todoDropdown.style.top = `${rect.bottom}px`;
+    todoDropdown.style.left = `${rect.right - 150}px`;
+
+    todoDropdown.style.display =
+      todoDropdown.style.display === "block" ? "none" : "block";
+  }
+
   // delete project on click
   if (event.target.matches(".proj-del-btn")) {
     projDropdown.style.display = "none";
     ProjectManager.deleteProject();
+    UIManager.renderUI();
+  }
+
+  // delete todo on click
+  if (event.target.matches(".todo-del-btn")) {
+    todoDropdown.style.display = "none";
+    const currentProject = ProjectManager.getCurrentProject();
+    currentProject.deleteTodo(btnId);
     UIManager.renderUI();
   }
 });

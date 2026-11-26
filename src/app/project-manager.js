@@ -13,10 +13,7 @@ export class ProjectManager {
 
   // Deletes the project matching the current project's id
   static deleteProject() {
-    const targetId =
-      typeof this.#currentProject === "object"
-        ? this.#currentProject.id
-        : this.#currentProject;
+    const targetId = this.#currentProject.id;
 
     this.#projectArray = this.#projectArray.filter(
       (proj) => proj.id !== targetId,

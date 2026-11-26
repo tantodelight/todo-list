@@ -138,7 +138,9 @@ body {
   text-overflow: ellipsis;
 }
 
-.project-item__btn {
+.project-item__btn, .todo-dropdown-btn {
+  display: grid;
+  place-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -150,12 +152,13 @@ body {
   color: #94a3b8;
 }
 
-.project-item__btn:hover {
+.project-item__btn:hover,
+.todo-dropdown-btn:hover  {
   background: #1e293b;
   color: #f8fafc;
 }
 
-.proj-dropdown-menu {
+.proj-dropdown-menu, .todo-dropdown-menu {
   position: fixed;
   width: 150px;
   background-color: #0f172a;
@@ -167,7 +170,7 @@ body {
   z-index: 100;
 }
 
-.proj-del-btn {
+.proj-del-btn, .todo-del-btn {
   width: 100%;
   background: transparent;
   border: none;

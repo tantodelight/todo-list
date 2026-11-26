@@ -69,7 +69,7 @@ export class UIManager {
                                 <div class="todo-item__title">${todo.title}</div>
                                 <div class="todo-item__desc">${todo.description}</div>
                             </div>
-                            <div class="delete-item-icon">🗑️</div>
+                            <button class="todo-dropdown-btn" data-id="${todo.id}">&vellip;</button>
                         </div>
                         <div class="todo-item__meta">
                             <div class="todo-item__due-date">Due Date: ${todo.dueDate}</div>
