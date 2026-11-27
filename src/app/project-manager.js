@@ -1,30 +1,30 @@
 export class ProjectManager {
-  static #projectArray = [];
-  static #currentProject = "";
+  static _projectArray = [];
+  static _currentProject = "";
 
   static addProject(project) {
-    this.#projectArray.push(project);
+    this._projectArray.push(project);
   }
 
   static updateCurrentProject(id) {
-    this.#currentProject =
-      this.#projectArray.find((proj) => proj.id === id) || "";
+    this._currentProject =
+      this._projectArray.find((proj) => proj.id === id) || "";
   }
 
   // Deletes the project matching the current project's id
   static deleteProject() {
-    const targetId = this.#currentProject.id;
+    const targetId = this._currentProject.id;
 
-    this.#projectArray = this.#projectArray.filter(
+    this._projectArray = this._projectArray.filter(
       (proj) => proj.id !== targetId,
     );
-    this.#currentProject = "";
+    this._currentProject = "";
   }
   static getProjects() {
-    return [...this.#projectArray];
+    return [...this._projectArray];
   }
 
   static getCurrentProject() {
-    return this.#currentProject;
+    return this._currentProject;
   }
 }
