@@ -1,4 +1,5 @@
 import { createProject } from "./project.js";
+import { createTodo } from "./todo.js";
 
 export class ProjectManager {
   static _projectArray = [];
@@ -15,14 +16,27 @@ export class ProjectManager {
 
   // Deletes the project matching the current project's id
   static deleteProject() {
+    if (!this._currentProject) return;
+
     const targetId = this._currentProject.id;
+    const currentIndex = this._projectArray.findIndex(
+      (proj) => proj.id === targetId,
+    );
 
     this._projectArray = this._projectArray.filter(
       (proj) => proj.id !== targetId,
     );
-    this._currentProject = "";
+
+    if (this._projectArray.length === 0) {
+      this._currentProject = "";
+      return;
+    }
+
+    // update current project on deletion
+    const nextIndex = Math.min(currentIndex, this._projectArray.length - 1);
+    this._currentProject = this._projectArray[nextIndex];
   }
-  
+
   static getProjects() {
     return [...this._projectArray];
   }
@@ -30,12 +44,15 @@ export class ProjectManager {
   static getCurrentProject() {
     return this._currentProject;
   }
-  
+
   static saveData() {
     localStorage.setItem("projectArray", JSON.stringify(this._projectArray));
-    localStorage.setItem("currentProject", JSON.stringify(this._currentProject));
+    localStorage.setItem(
+      "currentProject",
+      JSON.stringify(this._currentProject),
+    );
   }
-  
+
   static retrieveData() {
     const savedProjects = localStorage.getItem("projectArray");
     const savedCurrentProj = localStorage.getItem("currentProject");
@@ -43,28 +60,66 @@ export class ProjectManager {
       this._projectArray = [];
       return;
     }
-    
+
     if (!savedCurrentProj) {
       this._currentProject = "";
       return;
     }
-    
-    // hydrate saved string projects
-    const strProj = JSON.parse(savedProjects);
-    this._projectArray = strProj;
-    
-    //this._projectArray = strProj.map((proj) => createProject(proj.title));
-    
-    this._currentProject = this.fromJSON(JSON.parse(savedCurrentProj));
-  }
-  
-  // helper hydration function
-  static fromJSON(strData) {
-    return createProject(strData);
-  }
-  
-  // helper dev function
-  static clearData() {
-    localStorage.clear();
+
+    let parsedProjects;
+    try {
+      parsedProjects = JSON.parse(savedProjects);
+    } catch {
+      this._projectArray = [];
+      return;
+    }
+
+    let parsedCurrentProj;
+    try {
+      parsedCurrentProj = JSON.parse(savedCurrentProj);
+    } catch {
+      this._currentProject = "";
+      return;
+    }
+
+    this._projectArray = parsedProjects.map((rawProj) => {
+      const todos = Array.isArray(rawProj._todoList)
+        ? rawProj._todoList.map((rawTodo) => ({
+            ...createTodo(
+              rawTodo.title,
+              rawTodo.description,
+              rawTodo.dueDate,
+              rawTodo.priority,
+            ),
+            ...rawTodo,
+          }))
+        : [];
+
+      const project = createProject(rawProj.title);
+      project.id = rawProj.id ?? project.id;
+      project.title = rawProj.title ?? project.title;
+      project._todoList = todos;
+
+      return project;
+    });
+
+    const project = createProject(parsedCurrentProj.title);
+
+    project.id = parsedCurrentProj.id ?? project.id;
+    project.title = parsedCurrentProj.title ?? project.title;
+
+    if (Array.isArray(parsedCurrentProj._todoList)) {
+      project._todoList = parsedCurrentProj._todoList.map((rawTodo) => {
+        const todo = createTodo(
+          rawTodo.title,
+          rawTodo.description,
+          rawTodo.dueDate,
+          rawTodo.priority,
+        );
+        return Object.assign(todo, rawTodo);
+      });
+    }
+
+    this._currentProject = project;
   }
 }

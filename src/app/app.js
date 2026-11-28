@@ -4,10 +4,9 @@ import { createTodo } from "./todo.js";
 import { UIManager } from "./ui-manager.js";
 import { loadStarterData } from "./starter-data.js";
 
-//ProjectManager.clearData();
 ProjectManager.retrieveData();
 
-// Load default welcome project
+// Load default welcome project for first time usage
 loadStarterData();
 UIManager.renderUI();
 
@@ -179,7 +178,3 @@ document.addEventListener("click", (event) => {
     UIManager.renderUI();
   }
 });
-
-
-//Console.log Test
-//console.log(JSON.stringify((ProjectManager.getProjects())[1], null, 2));
