@@ -4,6 +4,9 @@ import { createTodo } from "./todo.js";
 import { UIManager } from "./ui-manager.js";
 import { loadStarterData } from "./starter-data.js";
 
+//ProjectManager.clearData();
+ProjectManager.retrieveData();
+
 // Load default welcome project
 loadStarterData();
 UIManager.renderUI();
@@ -44,6 +47,7 @@ document.addEventListener("click", (event) => {
   const projectId = projectItem.id;
 
   ProjectManager.updateCurrentProject(projectId);
+  ProjectManager.saveData();
   UIManager.renderUI();
 });
 
@@ -68,6 +72,7 @@ projectForm.addEventListener("submit", (event) => {
 
   ProjectManager.addProject(newProj);
   ProjectManager.updateCurrentProject(newProj.id);
+  ProjectManager.saveData();
 
   projectForm.reset();
   projectFieldWrapper.style.display = "none";
@@ -103,6 +108,7 @@ todoForm.addEventListener("submit", (event) => {
   if (currentProject && typeof currentProject.addTodo === "function") {
     currentProject.addTodo(newTodo);
   }
+  ProjectManager.saveData();
 
   todoForm.reset();
   todoFormWrapper.style.display = "none";
@@ -160,6 +166,7 @@ document.addEventListener("click", (event) => {
   if (event.target.matches(".proj-del-btn")) {
     projDropdown.style.display = "none";
     ProjectManager.deleteProject();
+    ProjectManager.saveData();
     UIManager.renderUI();
   }
 
@@ -168,6 +175,11 @@ document.addEventListener("click", (event) => {
     todoDropdown.style.display = "none";
     const currentProject = ProjectManager.getCurrentProject();
     currentProject.deleteTodo(btnId);
+    ProjectManager.saveData();
     UIManager.renderUI();
   }
 });
+
+
+//Console.log Test
+//console.log(JSON.stringify((ProjectManager.getProjects())[1], null, 2));

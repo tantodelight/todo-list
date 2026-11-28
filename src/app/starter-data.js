@@ -3,7 +3,7 @@ import { createProject } from "./project.js";
 import { createTodo } from "./todo.js";
 
 // Add default welcome project
-export function loadStarterData() {
+function createStarterData() {
   const defaultProject = createProject("Welcome to Todo List App");
 
   defaultProject.addTodo(
@@ -25,4 +25,13 @@ export function loadStarterData() {
 
   ProjectManager.addProject(defaultProject);
   ProjectManager.updateCurrentProject(defaultProject.id);
+}
+
+export function loadStarterData() {
+  const savedDefaultProj = localStorage.getItem("defaultProject");
+  if (savedDefaultProj) {
+    return;
+  } else {
+    createStarterData();
+  }
 }
