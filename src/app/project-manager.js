@@ -73,7 +73,7 @@ export class ProjectManager {
       this._projectArray = [];
       return;
     }
-
+    
     let parsedCurrentProj;
     try {
       parsedCurrentProj = JSON.parse(savedCurrentProj);
@@ -81,44 +81,22 @@ export class ProjectManager {
       this._currentProject = "";
       return;
     }
-
+    
+    // retrieve lost project objects' methods via hydration
     this._projectArray = parsedProjects.map((rawProj) => {
-      const todos = Array.isArray(rawProj._todoList)
-        ? rawProj._todoList.map((rawTodo) => ({
-            ...createTodo(
-              rawTodo.title,
-              rawTodo.description,
-              rawTodo.dueDate,
-              rawTodo.priority,
-            ),
-            ...rawTodo,
-          }))
-        : [];
 
       const project = createProject(rawProj.title);
       project.id = rawProj.id ?? project.id;
-      project.title = rawProj.title ?? project.title;
-      project._todoList = todos;
+      project._todoList = rawProj._todoList;
 
       return project;
     });
-
+    
+    // Hydrate current project
     const project = createProject(parsedCurrentProj.title);
 
     project.id = parsedCurrentProj.id ?? project.id;
-    project.title = parsedCurrentProj.title ?? project.title;
-
-    if (Array.isArray(parsedCurrentProj._todoList)) {
-      project._todoList = parsedCurrentProj._todoList.map((rawTodo) => {
-        const todo = createTodo(
-          rawTodo.title,
-          rawTodo.description,
-          rawTodo.dueDate,
-          rawTodo.priority,
-        );
-        return Object.assign(todo, rawTodo);
-      });
-    }
+    project._todoList = parsedCurrentProj._todoList;
 
     this._currentProject = project;
   }
