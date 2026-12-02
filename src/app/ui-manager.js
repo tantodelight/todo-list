@@ -38,9 +38,9 @@ export class UIManager {
             : "";
 
         const projectItemComponent = `
-                    <div class="project-item ${isActive}" id="${project.id}">
+                    <div class="project-item ${isActive}" data-id="${project.id}">
                         <div class="project-item__title">${project.title}</div>
-                        <button class="project-item__btn" data-id="${project.id}">&vellip;</button>
+                        <button class="project-item__btn">&vellip;</button>
                     </div>
                 `;
 
@@ -63,13 +63,13 @@ export class UIManager {
       newTodoBtn.style.display = "block";
       todos.forEach((todo) => {
         const todoItemComponent = `
-                    <div class="todo-item" id="${todo.id}">
+                    <div class="todo-item" data-id="${todo.id}">
                         <div class="main-content-wrapper">
                             <div class="todo-item__main-content">
                                 <div class="todo-item__title">${todo.title}</div>
                                 <div class="todo-item__desc">${todo.description}</div>
                             </div>
-                            <button class="todo-dropdown-btn" data-id="${todo.id}">&vellip;</button>
+                            <button class="todo-dropdown-btn">&vellip;</button>
                         </div>
                         <div class="todo-item__meta">
                             <div class="todo-item__due-date">Due Date: ${todo.dueDate}</div>

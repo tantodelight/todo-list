@@ -43,7 +43,7 @@ document.addEventListener("click", (event) => {
 
   if (!projectItem) return;
 
-  const projectId = projectItem.id;
+  const projectId = projectItem.dataset.id;
 
   ProjectManager.updateCurrentProject(projectId);
   ProjectManager.saveData();
@@ -115,7 +115,7 @@ todoForm.addEventListener("submit", (event) => {
 });
 // End
 
-let btnId = "no id"; // to store current target item id
+let todoId = "";
 
 // Project and Todo deletion flow
 document.addEventListener("click", (event) => {
@@ -136,8 +136,8 @@ document.addEventListener("click", (event) => {
   // get and update current project id on click to delete target project
   // position dropdown
   if (event.target.matches(".project-item__btn")) {
-    btnId = event.target.dataset.id;
-    ProjectManager.updateCurrentProject(btnId);
+    const projectId = event.target.closest(".project-item").dataset.id;
+    ProjectManager.updateCurrentProject(projectId);
 
     // position dropdown
     const rect = event.target.getBoundingClientRect();
@@ -148,9 +148,9 @@ document.addEventListener("click", (event) => {
       projDropdown.style.display === "block" ? "none" : "block";
   }
 
-  // get target todo id and position dropdown
+  // get todo id
   if (event.target.matches(".todo-dropdown-btn")) {
-    btnId = event.target.dataset.id;
+    todoId = event.target.closest(".todo-item").dataset.id;
 
     // position dropdown
     const rect = event.target.getBoundingClientRect();
@@ -173,7 +173,7 @@ document.addEventListener("click", (event) => {
   if (event.target.matches(".todo-del-btn")) {
     todoDropdown.style.display = "none";
     const currentProject = ProjectManager.getCurrentProject();
-    currentProject.deleteTodo(btnId);
+    currentProject.deleteTodo(todoId);
     ProjectManager.saveData();
     UIManager.renderUI();
   }
