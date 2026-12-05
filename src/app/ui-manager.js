@@ -55,25 +55,35 @@ export class UIManager {
   static renderTodos() {
     const currentProject = ProjectManager.getCurrentProject();
     const todos = currentProject ? currentProject.getTodoList() : [];
-
-    projectMetaInfo.textContent = `${todos.length} active task(s)`;
+    const activeTodos = todos.filter((todo) => !todo.completed );
+    projectMetaInfo.textContent = `${activeTodos.length} active task(s)`;
     todoListDOM.innerHTML = "";
 
     if (todos.length > 0) {
       newTodoBtn.style.display = "block";
       todos.forEach((todo) => {
         const todoItemComponent = `
-                    <div class="todo-item" data-id="${todo.id}">
-                        <div class="main-content-wrapper">
-                            <div class="todo-item__main-content">
-                                <div class="todo-item__title">${todo.title}</div>
-                                <div class="todo-item__desc">${todo.description}</div>
+                    <div class="todo-item ${todo.completed ? "todo-item--completed" : ""}" data-id="${todo.id}">
+                        <div class="todo-main">
+                            <div class="main-content-wrapper">
+                                <div class="todo-item__left">
+                                    <input 
+                                        type="checkbox" 
+                                        class="todo-item__checkbox" 
+                                        aria-label="Mark ${todo.title} as completed"
+                                        ${todo.completed ? "checked" : ""}
+                                    />
+                                    <div class="todo-item__main-content">
+                                        <div class="todo-item__title">${todo.title}</div>
+                                        <div class="todo-item__desc">${todo.description}</div>
+                                    </div>
+                                </div>
+                                <button class="todo-dropdown-btn">&vellip;</button>
                             </div>
-                            <button class="todo-dropdown-btn">&vellip;</button>
-                        </div>
-                        <div class="todo-item__meta">
-                            <div class="todo-item__due-date">Due Date: ${todo.dueDate}</div>
-                            <div class="todo-item__priority todo-item__priority--${todo.priority ? todo.priority.toLowerCase() : "low"}">Priority: ${todo.priority}</div>
+                            <div class="todo-item__meta">
+                                <div class="todo-item__due-date">Due Date: ${todo.dueDate}</div>
+                                <div class="todo-item__priority todo-item__priority--${todo.priority ? todo.priority.toLowerCase() : "low"}">Priority: ${todo.priority}</div>
+                            </div>
                         </div>
                     </div>
                 `;

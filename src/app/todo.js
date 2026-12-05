@@ -5,6 +5,7 @@ class Todo {
     this.dueDate = dueDate;
     this.priority = priority;
     this.id = "todo_" + Math.random().toString(36).substring(2, 9);
+    this.completed = false;
   }
 }
 

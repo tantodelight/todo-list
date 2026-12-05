@@ -24,6 +24,7 @@ const projectNameInput = document.querySelector("#project-name-input");
 const cancelProjectBtn = document.querySelector(".btn--cancel-project");
 
 const newTodoBtn = document.querySelector(".btn--new-todo");
+const todoItemCheckbox = document.querySelector(".todo-item__checkbox");
 
 // Todo Form Elements
 const todoFormWrapper = document.querySelector(".todo-form-wrapper");
@@ -115,6 +116,26 @@ todoForm.addEventListener("submit", (event) => {
 });
 // End
 
+// Toggle todo completion state
+document.addEventListener("change", (event) => {
+  if (!event.target.matches(".todo-item__checkbox")) return;
+
+  const todoItem = event.target.closest(".todo-item");
+  if (!todoItem) return;
+
+  const todoId = todoItem.dataset.id;
+  const isChecked = event.target.checked;
+  const currentProject = ProjectManager.getCurrentProject();
+  const targetTodo = currentProject?.getTargetTodo?.(todoId);
+
+  if (!targetTodo) return;
+
+  targetTodo.completed = isChecked;
+  ProjectManager.saveData();
+  UIManager.renderUI();
+});
+
+
 let todoId = "";
 
 // Project and Todo deletion flow
@@ -168,7 +189,7 @@ document.addEventListener("click", (event) => {
     ProjectManager.saveData();
     UIManager.renderUI();
   }
-
+  
   // delete todo on click
   if (event.target.matches(".todo-del-btn")) {
     todoDropdown.style.display = "none";
