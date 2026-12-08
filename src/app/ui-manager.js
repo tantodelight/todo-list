@@ -55,7 +55,7 @@ export class UIManager {
   static renderTodos() {
     const currentProject = ProjectManager.getCurrentProject();
     const todos = currentProject ? currentProject.getTodoList() : [];
-    const activeTodos = todos.filter((todo) => !todo.completed );
+    const activeTodos = todos.filter((todo) => !todo.completed);
     projectMetaInfo.textContent = `${activeTodos.length} active task(s)`;
     todoListDOM.innerHTML = "";
 

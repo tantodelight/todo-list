@@ -16,7 +16,7 @@ class Project {
   deleteTodo(id) {
     this._todoList = this._todoList.filter((todo) => todo.id !== id);
   }
-  
+
   getTargetTodo(id) {
     return this._todoList.find((todo) => todo.id === id);
   }

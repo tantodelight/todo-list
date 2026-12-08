@@ -73,7 +73,7 @@ export class ProjectManager {
       this._projectArray = [];
       return;
     }
-    
+
     let parsedCurrentProj;
     try {
       parsedCurrentProj = JSON.parse(savedCurrentProj);
@@ -81,17 +81,16 @@ export class ProjectManager {
       this._currentProject = "";
       return;
     }
-    
+
     // retrieve lost project objects' methods via hydration
     this._projectArray = parsedProjects.map((rawProj) => {
-
       const project = createProject(rawProj.title);
       project.id = rawProj.id ?? project.id;
       project._todoList = rawProj._todoList;
 
       return project;
     });
-    
+
     // Hydrate current project
     const project = createProject(parsedCurrentProj.title);
 

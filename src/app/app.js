@@ -135,7 +135,6 @@ document.addEventListener("change", (event) => {
   UIManager.renderUI();
 });
 
-
 let todoId = "";
 
 // Project and Todo deletion flow
@@ -189,7 +188,7 @@ document.addEventListener("click", (event) => {
     ProjectManager.saveData();
     UIManager.renderUI();
   }
-  
+
   // delete todo on click
   if (event.target.matches(".todo-del-btn")) {
     todoDropdown.style.display = "none";

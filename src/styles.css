@@ -365,7 +365,7 @@ body {
 }
 
 /* Completed todo state */
-.todo-item--completed .todo-main { 
+.todo-item--completed .todo-main {
   background-color: #f9fafb;
   opacity: 0.72;
 }
