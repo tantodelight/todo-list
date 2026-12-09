@@ -1,5 +1,7 @@
-import "./styles.css";
+import "./styles/base.css";
+import "./styles/layout.css";
+import "./styles/components.css";
 
-import "./app/app.js";
+import "./js/app.js";
 
 // Peace XD
