@@ -1,7 +1,7 @@
 {
-  "name": "starter-vanilla-webpack",
+  "name": "todo-list",
   "version": "1.0.0",
-  "description": "",
+  "description": "A modular vanilla JavaScipt todo list app with project organisation and localStorage persistence",
   "main": "index.js",
   "scripts": {
     "build": "webpack --config webpack.prod.js",
@@ -11,8 +11,8 @@
     "format": "prettier --write ."
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Tanto Delight",
+  "license": "MIT",
   "type": "module",
   "devDependencies": {
     "css-loader": "^7.1.5",
